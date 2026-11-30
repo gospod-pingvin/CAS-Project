@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shared Table · Food, culture & connection</title>
+<style>
+:root{--paper:#f5f1e8;--ink:#25251f;--muted:#6d6a60;--line:#d8d1c4;--accent:#a64b2a;--serif:Georgia,"Times New Roman",serif;--sans:Arial,Helvetica,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.55}
+a{color:inherit}button{font:inherit;cursor:pointer}img{display:block;width:100%;height:100%;object-fit:cover}
+header{position:sticky;top:0;z-index:10;background:rgba(245,241,232,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+.nav{max-width:1180px;margin:auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font-family:var(--serif);font-size:1.35rem;text-decoration:none;letter-spacing:.02em}.brand small{display:block;font:10px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+nav{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+.navbtn{border:0;background:transparent;padding:9px 11px;color:var(--muted);font-size:.88rem;border-bottom:1px solid transparent}
+.navbtn:hover,.navbtn.active{color:var(--ink);border-bottom-color:var(--accent)}
+main{min-height:75vh}.wrap{max-width:1180px;margin:auto;padding:54px 24px}
+.eyebrow{font-size:.72rem;text-transform:uppercase;letter-spacing:.18em;color:var(--accent);font-weight:700}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;margin:.3em 0 .45em}
+h1{font-size:clamp(2.7rem,6vw,5.6rem);letter-spacing:-.04em}h2{font-size:clamp(2rem,4vw,3.3rem)}h3{font-size:1.55rem}
+p{max-width:68ch}.lead{font-size:1.13rem;color:#514f47;max-width:60ch}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:center}
+.hero-copy{padding:20px 0}.hero-media{height:530px;position:relative;background:#25251f}
+.hero-media video{width:100%;height:100%;object-fit:cover}
+.hero-note{position:absolute;bottom:20px;left:22px;color:white;z-index:1;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.btn{display:inline-block;text-decoration:none;border:1px solid var(--ink);padding:12px 17px;margin:12px 8px 0 0;background:transparent;color:var(--ink);font-size:.9rem}
+.btn.primary{background:var(--ink);color:var(--paper)}.btn:hover{background:var(--accent);color:white;border-color:var(--accent)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:58px 0 22px}
+.country-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.country-card{min-height:230px;position:relative;overflow:hidden;text-align:left;border:0;padding:0;background:#ddd;color:white}
+.country-card img{position:absolute;inset:0;transition:transform .35s ease}
+.country-card:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.72),rgba(0,0,0,.03) 75%)}
+.country-card:hover img{transform:scale(1.035)}
+.country-card span{position:absolute;z-index:1;bottom:17px;left:17px;font-family:var(--serif);font-size:1.5rem}
+.country-card small{display:block;font: .7rem var(--sans);letter-spacing:.12em;text-transform:uppercase}
+.page{display:none;animation:arrive .24s ease both}.page.active{display:block}
+@keyframes arrive{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.country-hero{display:grid;grid-template-columns:1fr 1fr;min-height:410px;gap:36px;align-items:center}
+.country-hero .photo{height:410px}
+.country-hero .copy{padding:20px 0}
+.country-meta{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.1em}
+.dish-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:24px}
+.dish{border-top:1px solid var(--line);padding-top:15px;cursor:pointer;transition:transform .2s ease}
+.dish:hover{transform:translateY(-3px)}
+.dish .dish-photo{height:220px;margin-bottom:15px}
+.dish p{font-size:.95rem;color:#555249}
+.story{display:grid;grid-template-columns:.8fr 1.2fr;gap:44px;margin:60px 0;align-items:start}
+.story aside{position:relative;min-height:280px;padding:26px;background:#e4dac9;overflow:hidden}
+.story aside:after{content:"";position:absolute;inset:0;background:rgba(255,255,255,.13);pointer-events:none}
+.story aside p{font-family:var(--serif);font-size:1.7rem;line-height:1.25;position:relative;z-index:1}
+.recipe{background:#e8e0d2;padding:30px;margin:48px 0}
+.recipe-top{display:flex;justify-content:space-between;gap:20px;align-items:start}
+.recipe-columns{display:grid;grid-template-columns:1fr 1.3fr;gap:40px;margin-top:20px}
+.recipe ul,.recipe ol{padding-left:22px}.recipe li{margin:.45em 0}
+.back{border:0;background:transparent;text-decoration:underline;color:var(--muted);padding:0;margin-bottom:24px}
+footer{border-top:1px solid var(--line);padding:30px 24px;color:var(--muted);font-size:.85rem}
+footer .foot{max-width:1180px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.country-india{--accent:#c05621;--paper:#fdf6ec}
+.country-peru{--accent:#8b2e4a;--paper:#f9f0f2}
+.country-thai{--accent:#0f7b6c;--paper:#f0f7f4}
+.country-georgia{--accent:#7a2e3a;--paper:#f7f0f0}
+.country-persia{--accent:#1d6f8a;--paper:#f0f6f8}
+@media(max-width:850px){.hero,.country-hero,.story,.recipe-columns{grid-template-columns:1fr}.country-grid{grid-template-columns:repeat(2,1fr)}.dish-grid{grid-template-columns:1fr 1fr}.hero-media{height:360px}.country-hero .photo{height:300px}.nav{align-items:flex-start;flex-direction:column}.navbtn{padding:7px 8px}}
+@media(max-width:520px){.wrap{padding:34px 18px}.dish-grid{grid-template-columns:1fr}.country-grid{grid-template-columns:1fr 1fr}.country-card{min-height:170px}.recipe{padding:20px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body class="country-india">
+<header><div class="nav">
+<a class="brand" href="#" onclick="showPage('home');return false">Shared Table<small>Food · place · people</small></a>
+<nav aria-label="Country pages">
+<button class="navbtn active" data-page="home">Home</button>
+<button class="navbtn" data-page="india">India</button>
+<button class="navbtn" data-page="peru">Peru</button>
+<button class="navbtn" data-page="thailand">Thailand</button>
+<button class="navbtn" data-page="georgia">Georgia</button>
+<button class="navbtn" data-page="persia">Iran</button>
+</nav></div></header>
+<main>
+<section id="home" class="page active">
+<div class="wrap">
+<div class="hero">
+<div class="hero-copy"><div class="eyebrow">A CAS cultural experience by Lovro Zorc, Arno Querrioux, Noah Hansen, and Yury Chumakov</div><h1>Food<br>Around the World</h1>
+<p class="lead">Get ready to explore unique and exotic cultures through the food people make and its dishes, ingredients and stories.</p>
+<p>Our first stop is India. From there, we’ll travel through Peru, Thailand, Georgia, and finally Iran.</p>
+<a class="btn primary" href="#" onclick="showPage('india');return false">Explore India</a>
+</div>
+<div class="hero-media">
+  <!-- Replace the src below with your video file path, and the poster with your thumbnail image -->
+<video controls>
+    <source src="Cas_project_final.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+</video>
+  <div class="hero-note">Our first shared dish · South India</div>
+</div>
+</div>
+<div id="countries" class="section-head"><div><h2>Explore by country</h2></div></div>
+<div class="country-grid">
+<button class="country-card" onclick="showPage('india')"><img src="https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy%2Cf_auto%2Cq_auto%2Ch_960%2Cw_960/InstamartAssets/Receipes/aloo_tomato_curry.webp" alt=""><span><small>01 · South Asia</small>India</span></button>
+<button class="country-card" onclick="showPage('peru')"><img src="https://images.squarespace-cdn.com/content/v1/5ddc6ec8c854f171c50a90b9/1705776818021-MZEAGJ1YQB5T3Q0F2W88/ceviche-Peru-national-dish.jpeg" alt=""><span><small>02 · South America</small>Peru</span></button>
+<button class="country-card" onclick="showPage('thailand')"><img src="https://images.unsplash.com/photo-1562565652-a0d8f0c59eb4?auto=format&fit=crop&w=900&q=80" alt=""><span><small>03 · Southeast Asia</small>Thailand</span></button>
+<button class="country-card" onclick="showPage('georgia')"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Georgian_cheese,_khachapuri,_eggplant_and_pkhali.jpg?width=1200" alt=""><span><small>04 · Caucasus</small>Georgia</span></button>
+<button class="country-card" onclick="showPage('persia')"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Tahdig_with_ghormeh_sabzi.jpg?width=1200" alt=""><span><small>05 · West Asia</small>Iran</span></button>
+</div>
+</div></section>
+
+<section id="india" class="page country-india" data-country="india">
+<div class="wrap"><button class="back" onclick="showPage('home')">← Back to the journey</button>
+<div class="country-hero"><div class="copy"><div class="eyebrow">01 · South Asia</div><h1>India</h1><p class="lead">India is a massive food landscape that differs from region to region due to the sheer variety of climates, religions and family traditions.</p><div class="country-meta"><span>Rice & wheat</span><span>Spice blends</span><span>Regional cooking</span></div></div><div class="photo"><img src="https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy%2Cf_auto%2Cq_auto%2Ch_960%2Cw_960/InstamartAssets/Receipes/aloo_tomato_curry.webp" alt="South Indian potato curry"></div></div>
+<div class="section-head"><div><div class="eyebrow">A few familiar favourites</div><h2>Dishes & their stories</h2></div></div>
+<div class="dish-grid">
+<article class="dish" onclick="showDish('india-masala-dosa')"><div class="dish-photo"><img src="https://storage.pathaofood.live/food/31403_banner.webp?t=1648727602" alt="Masala dosa"></div><h3>Masala dosa</h3><p>A thin, crisp fermented rice-and-lentil crepe filled with spiced potato. It is closely associated with South Indian tiffin culture and is often served with sambar and chutneys.</p></article>
+<article class="dish" onclick="showDish('india-chole-bhature')"><div class="dish-photo"><img src="https://images.deliveryhero.io/image/fd-ph/Products/84203983.jpg?width=1200" alt="Chole bhature"></div><h3>Chole bhature</h3><p>A North Indian pairing of chickpea curry and puffed, fried bread. It is popular as a filling meal and has many regional and household variations.</p></article>
+<article class="dish" onclick="showDish('india-potato-curry')"><div class="dish-photo"><img src="https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy%2Cf_auto%2Cq_auto%2Ch_960%2Cw_960/InstamartAssets/Receipes/aloo_tomato_curry.webp" alt="Potato and tomato curry"></div><h3>Potato & tomato curry</h3><p>A home-style South Indian curry built around potatoes, tomato, warm spices and a little tangy yoghurt. Recipes differ across South India.</p></article>
+</div>
+<div class="story"><aside><div class="eyebrow">Food as history</div><p>“A dish can carry a history of migration, trade and adaptation.”</p></aside><div><p>Various areas and cultures have influenced Indian cuisine. Rice is widely eaten in southern and eastern areas, whereas wheat based breads are popular in northern and western areas. Local farming and culture also dictates the selection of spices, legumes, dairy, vegetables and oils used in dishes.</p><p>Trade has introduced new foodstuffs and methods of cooking which then evolved to reflect the local community’s preferences, religion and what was available. As a result, there are often numerous food variations for a given dish.</p><p>Further investigation into which area a restaurant's dish originates from, together with information regarding the ingredients and how it is presented can link people to both the community and location concerned.</p></div></div>
+</div></section>
+
+<section id="peru" class="page country-peru" data-country="peru">
+<div class="wrap"><button class="back" onclick="showPage('home')">← Back to the journey</button>
+<div class="country-hero"><div class="copy"><div class="eyebrow">02 · South America</div><h1>Peru</h1><p class="lead">Peruvian cuisine brings together Indigenous Andean ingredients, coastal seafood, Amazonian produce and influences from migration and exchange.</p><div class="country-meta"><span>Potatoes & corn</span><span>Seafood</span><span>Andean heritage</span></div></div><div class="photo"><img src="https://images.squarespace-cdn.com/content/v1/5ddc6ec8c854f171c50a90b9/1705776818021-MZEAGJ1YQB5T3Q0F2W88/ceviche-Peru-national-dish.jpeg" alt="Peruvian ceviche"></div></div>
+<div class="section-head"><div><div class="eyebrow">A taste of Peru</div><h2>Dishes & their stories</h2></div></div>
+<div class="dish-grid"><article class="dish" onclick="showDish('peru-ceviche')"><div class="dish-photo"><img src="https://images.squarespace-cdn.com/content/v1/5ddc6ec8c854f171c50a90b9/1705776818021-MZEAGJ1YQB5T3Q0F2W88/ceviche-Peru-national-dish.jpeg" alt="Ceviche"></div><h3>Ceviche</h3><p>Fresh fish dressed with citrus, chilli and aromatics. Coastal versions are especially associated with Peru’s Pacific fishing traditions.</p></article>
+<article class="dish" onclick="showDish('peru-lomo-saltado')"><div class="dish-photo"><img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=900&q=80" alt="Lomo saltado"></div><h3>Lomo saltado</h3><p>A stir-fry that reflects Chinese-Peruvian culinary exchange, usually served with rice and fries.</p></article>
+<article class="dish" onclick="showDish('peru-causa')"><div class="dish-photo"><img src="https://images.unsplash.com/photo-1625944525533-473f1a3d54e7?auto=format&fit=crop&w=900&q=80" alt="Peruvian causa"></div><h3>Causa</h3><p>A chilled potato dish that highlights Peru’s extraordinary diversity of native potatoes.</p></article></div>
+<div class="story"><aside><div class="eyebrow">Food as history</div><p>“The Andes are one of the world’s great centres of potato diversity.”</p></aside><div><h2>From the Andes to the coast</h2><p>The natural environment of Peru has diverse regions, including the Andes, Amazon and the sea coast. Native people historically grew a wide variety of produce such as potatoes and maize. Further migration and commerce introduced new products and methods and today we recognise a unique Peruvian cuisine.</p></div></div>
+</div></section>
+
+<section id="thailand" class="page country-thai" data-country="thai">
+<div class="wrap"><button class="back" onclick="showPage('home')">← Back to the journey</button>
+<div class="country-hero"><div class="copy"><div class="eyebrow">03 · Southeast Asia</div><h1>Thailand</h1><p class="lead">Thai cooking is often described through balance: sour, sweet, salty, spicy and bitter notes can meet in one dish, shaped by local ingredients and regional habits.</p><div class="country-meta"><span>Herbs & aromatics</span><span>Rice & noodles</span><span>Balance of flavours</span></div></div><div class="photo"><img src="https://thaikhun.co.uk/fileadmin/_processed_/b/b/csm_Thaikhun_Food___12__b8b46ee033.jpg" alt="Thai dishes"></div></div>
+<div class="section-head"><div><div class="eyebrow">A taste of Thailand</div><h2>Dishes & their stories</h2></div></div>
+<div class="dish-grid"><article class="dish" onclick="showDish('thai-pad-thai')"><div class="dish-photo"><img src="https://131554248.cdn6.editmysite.com/uploads/1/3/1/5/131554248/ARP4GQFTPI4QE45CEKWV3X4V.png" alt="Pad Thai"></div><h3>Pad Thai</h3><p>A well-known stir-fried noodle dish, associated with modern Thai national food culture and earlier noodle traditions.</p></article>
+<article class="dish" onclick="showDish('thai-green-curry')"><div class="dish-photo"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQr78wZMtlMyEUH4PqUAgr1OXB2Wb7P2cEadETOg-htPg&s=10" alt="Thai green curry"></div><h3>Green curry</h3><p>A fragrant curry whose colour comes from fresh green chillies and herbs. Coconut milk gives it a rich texture.</p></article>
+<article class="dish" onclick="showDish('thai-som-tam')"><div class="dish-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Som_tam_thai.JPG?width=1000" alt="Som tam"></div><h3>Som tam</h3><p>A bright green papaya salad, especially associated with northeastern Isan cuisine.</p></article></div>
+<div class="story"><aside><div class="eyebrow">Food as history</div><p>“A meal can be built around contrast and balance, not one dominant flavour.”</p></aside><div><h2>Regional tastes</h2><p>Thailand has several regional cuisines; including centre, north, northeast and south. Location and commerce have influenced what people cook with and neighbouring countries’ food has also influenced methods of cooking and taste.</p><p>Whilst eating, you can recognise the fusion of fresh, hot, sour and pickled items along with sugar. Everyone can then tailor these to their own preference.</p></div></div>
+</div></section>
+
+<section id="georgia" class="page country-georgia" data-country="georgia">
+<div class="wrap"><button class="back" onclick="showPage('home')">← Back to the journey</button>
+<div class="country-hero"><div class="copy"><div class="eyebrow">04 · Caucasus</div><h1>Georgia</h1><p class="lead">Georgian food culture is known for generous shared tables, breads, dumplings, walnuts, herbs and a strong tradition of hospitality.</p><div class="country-meta"><span>Cheese breads</span><span>Herbs & walnuts</span><span>Shared feast</span></div></div><div class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Georgian_cheese,_khachapuri,_eggplant_and_pkhali.jpg?width=1200" alt="Georgian foods"></div></div>
+<div class="section-head"><div><div class="eyebrow">A taste of Georgia</div><h2>Dishes & their stories</h2></div></div>
+<div class="dish-grid"><article class="dish" onclick="showDish('georgia-khachapuri')"><div class="dish-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Tbilisi,_Khachapuri_and_khinkali,_Georgian_traditional_food,_Georgia.jpg?width=1000" alt="Khachapuri"></div><h3>Khachapuri</h3><p>Cheese-filled bread with many regional forms; the Adjarian version is shaped like a boat and topped with egg and butter.</p></article>
+<article class="dish" onclick="showDish('georgia-khinkali')"><div class="dish-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Khinkali.jpg?width=1000" alt="Khinkali dumplings"></div><h3>Khinkali</h3><p>Large pleated dumplings traditionally associated with Georgia’s mountain regions.</p></article>
+<article class="dish" onclick="showDish('georgia-pkhali')"><div class="dish-photo"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTgi6JR_q_x-OlunjhHCFG8sphxioX0wk9Y7IVpPQ-LjQ&s=10" alt="Georgian walnut and herb pâté"></div><h3>Walnut & herb pâté</h3><p>Walnuts, herbs and vegetables appear in many Georgian preparations, including vegetable pâtés and sauces.</p></article></div>
+<div class="story"><aside><div class="eyebrow">Food as history</div><p>“The supra is a feast where food, conversation and hospitality belong together.”</p></aside><div><h2>The shared table</h2><p>Situated between Europe and Asia Georgia’s cuisine is influenced by both the country’s farming and its longstanding links with other countries. A ‘supra’ is a traditional banquet where food and entertaining are integral. A person known as a ‘tamada’ may direct the order of drinking toasts at such events.</p></div></div>
+</div></section>
+
+<section id="persia" class="page country-persia" data-country="persia">
+<div class="wrap"><button class="back" onclick="showPage('home')">← Back to the journey</button>
+<div class="country-hero"><div class="copy"><div class="eyebrow">05 · West Asia</div><h1>Iran</h1><p class="lead">Persian cuisine, associated with the long cultural history of Iran, often pairs fragrant rice, herbs, fruit, nuts and slow-cooked stews.</p><div class="country-meta"><span>Rice & saffron</span><span>Herbs & dried lime</span><span>Sweet-sour flavours</span></div></div><div class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Tahdig_with_ghormeh_sabzi.jpg?width=1200" alt="Persian ghormeh sabzi and rice"></div></div>
+<div class="section-head"><div><div class="eyebrow">A taste of Iran</div><h2>Dishes & their stories</h2></div></div>
+<div class="dish-grid"><article class="dish" onclick="showDish('persia-ghormeh-sabzi')"><div class="dish-photo"><img src="https://www.littlespicejar.com/wp-content/uploads/2023/02/Ghormeh-Sabzi-4.jpg" alt="Ghormeh sabzi"></div><h3>Ghormeh sabzi</h3><p>A celebrated herb stew made with greens, beans and dried lime, often served with rice.</p></article>
+<article class="dish" onclick="showDish('persia-chelo-tahdig')"><div class="dish-photo"><img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=900&q=80" alt="Persian rice"></div><h3>Chelo & tahdig</h3><p>Steamed rice with a prized crisp layer at the bottom of the pot. Tahdig can form from rice, bread or potato.</p></article>
+<article class="dish" onclick="showDish('persia-kebab')"><div class="dish-photo"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=900&q=80" alt="Persian kebab"></div><h3>Kebab</h3><p>Grilled meat dishes are served with rice, herbs, grilled tomato or flatbread in many settings.</p></article></div>
+<div class="story"><aside><div class="eyebrow">Food as history</div><p>“Aromatic rice and herbs connect everyday meals with hospitality and celebration.”</p></aside><div><h2>Flavour, season and hospitality</h2><p>Persian cuisine has been affected by inter- regional trade, and is often a combination of herbs, rice, dried fruit, nuts and spice. Some foods are also both sour and sweet. Different areas and groups within Iran have varying food specialities.</p></div></div>
+</div></section>
+
+<!-- Dynamic dish page container -->
+<section id="dish" class="page" data-country="india"></section>
+</main>
+<footer><div class="foot"><span>Shared Table · CAS cultural exposure project</span><span>Food is a doorway to place, history and people.</span></div></footer>
+<script>
+const pages=[...document.querySelectorAll('.page')];
+
+function showPage(id){
+  pages.forEach(p=>p.classList.toggle('active',p.id===id));
+  document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+  const page=document.getElementById(id);
+  let country = page.dataset.country || 'india';
+  if (page.classList.contains('country-india')) country = 'india';
+  else if (page.classList.contains('country-peru')) country = 'peru';
+  else if (page.classList.contains('country-thai')) country = 'thai';
+  else if (page.classList.contains('country-georgia')) country = 'georgia';
+  else if (page.classList.contains('country-persia')) country = 'persia';
+  document.body.className = 'country-' + country;
+  window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+}
+
+document.querySelectorAll('.navbtn').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+
+const dishData = {
+  'india-masala-dosa': {
+    country: 'india',
+    countryName: 'India',
+    name: 'Masala Dosa',
+    image: 'https://storage.pathaofood.live/food/31403_banner.webp?t=1648727602',
+    description: 'A thin, crisp fermented rice-and-lentil crepe filled with spiced potato. It is closely associated with South Indian tiffin culture and is often served with sambar and chutneys.',
+    ingredients: [
+      'For the batter: 1 cup rice, 1/4 cup urad dal, 1/2 tsp fenugreek seeds, salt to taste',
+      'For the filling: 3 medium potatoes, 1 onion, 2 green chillies, 1 tsp mustard seeds, 1 tsp cumin seeds, 1/2 tsp turmeric, curry leaves, oil, salt',
+      'To serve: sambar and coconut chutney'
+    ],
+    method: [
+      'Soak rice, urad dal and fenugreek seeds for 4-6 hours. Grind to a smooth batter and ferment overnight.',
+      'Boil potatoes, peel and mash. Heat oil, add mustard seeds, cumin seeds, curry leaves, chopped onion and green chillies. Sauté until onion is soft.',
+      'Add turmeric, salt and mashed potatoes. Mix well and cook for a few minutes.',
+      'Heat a flat griddle. Pour a ladle of batter and spread into a thin circle. Drizzle oil around edges.',
+      'When the dosa is crisp and golden, place a spoonful of potato filling in the center. Fold and serve hot with sambar and chutney.'
+    ],
+    history: 'Dosa has a long history in South India. Fermented flatbreads have been referred to in Sangam literature as far back as the 1st century AD. Fermentation was also used as an aid to storing the batter in South India’s hot climate. Throughout the early 20th century, the masala dosa (especially that which is stuffed with spiced potato) became extremely popular. Again, this stemmed largely from the proliferation of Udupi restaurants. These were owned by chefs originally from the coastal Karnataka town of Udupi and helped establish masala dosa as a national favourite.',
+    context: 'Masala dosa is a highly prevalent item of food within South India’s tiffin culture. It is generally consumed for breakfast or as a modest dinner. The batter is produced using a combination of wild yeasts and bacteria and so is naturally full of probiotics. Often this recipe is a treasured family recipe. Some people even add a bit of fenugreek water or cooked rice to further encourage the fermentation process. Nowadays, it is an internationally recognised representation of Indian vegetarian food.'
+  },
+  'india-chole-bhature': {
+    country: 'india',
+    countryName: 'India',
+    name: 'Chole Bhature',
+    image: 'https://images.deliveryhero.io/image/fd-ph/Products/84203983.jpg?width=1200',
+    description: 'A North Indian pairing of chickpea curry and puffed, fried bread. It is popular as a filling meal and has many regional and household variations.',
+    ingredients: [
+      'For chole: 1 cup chickpeas (soaked overnight), 1 onion, 2 tomatoes, 1 tbsp ginger-garlic paste, 1 tsp cumin seeds, 1 tsp coriander powder, 1/2 tsp turmeric, 1 tsp garam masala, 1 tsp chole masala, salt, oil',
+      'For bhature: 2 cups all-purpose flour, 1/2 cup yogurt, 1 tsp sugar, 1/2 tsp baking soda, salt, water, oil for frying'
+    ],
+    method: [
+      'Pressure cook soaked chickpeas with salt and water until soft.',
+      'Heat oil, add cumin seeds. Sauté chopped onion until golden. Add ginger-garlic paste and tomatoes; cook until soft.',
+      'Add spices and cooked chickpeas with some water. Simmer for 15-20 minutes.',
+      'For bhature, mix flour, yogurt, sugar, baking soda and salt. Knead into a soft dough. Rest for 2 hours.',
+      'Roll dough into circles and deep fry until puffed and golden. Serve with chole.'
+    ],
+    history: 'It is thought that Chole bhature originated in North India, more specifically in Punjab, and for some in Delhi. After the ‘partition’ of India in 1947 Punjabi families who had become refugees created street-side food businesses in Delhi. It was an economical method of cooking for many people and has since become much loved North Indian street food.',
+    context: 'This dish typically comprises of a rich, hot chickpea curry and fluffy fried bread. Again there are regional and family variations. Some choose to add either black tea bags or dried Indian gooseberries (amlas) to the chole to create a richer, more colour intense dish. Others favour a paler, more acidic version. Usually, onions, green chillies and lemon are also provided to serve alongside.'
+  },
+  'india-potato-curry': {
+    country: 'india',
+    countryName: 'India',
+    name: 'Potato & Tomato Curry',
+    image: 'https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy%2Cf_auto%2Cq_auto%2Ch_960%2Cw_960/InstamartAssets/Receipes/aloo_tomato_curry.webp',
+    description: 'A home-style curry built around potatoes, tomato, warm spices and a little tangy yoghurt. Recipes differ across South India.',
+    ingredients: [
+      '4 medium potatoes, peeled and cubed',
+      '2 tomatoes, chopped',
+      '1 tsp salt',
+      '1 tsp paprika',
+      '1/2 cup Greek yoghurt',
+      '2 tbsp dry coconut shavings',
+      '4 cloves',
+      '1 cinnamon stick',
+      '1 tsp cumin seeds',
+      '1 tsp cumin powder',
+      '1 tsp coriander powder',
+      '2 green chillies, slit',
+      '1 tbsp dried fenugreek leaves',
+      '4 shallots, finely chopped',
+      '2 cloves garlic, minced',
+      '1 tbsp ginger-garlic paste',
+      '2 tbsp oil'
+    ],
+    method: [
+      'Wash, peel, and cut the potatoes into even pieces. Parboil in salted water until just beginning to soften; drain.',
+      'Finely chop the shallots, tomato, garlic, and green chillies. Keep the yoghurt ready in a bowl.',
+      'Warm oil in a pan. Add cloves, cinnamon stick, and cumin seeds; let them become fragrant without burning.',
+      'Add shallots and cook until softened. Stir in garlic and ginger-garlic paste, then the tomato, paprika, cumin powder, coriander powder, and salt.',
+      'Cook until the tomato breaks down. Add potatoes and enough water to make a sauce; simmer until the potatoes are tender.',
+      'Lower the heat. Stir the yoghurt until smooth, then add it gradually so it is less likely to split. Add dry coconut shavings and fenugreek leaves; simmer gently for a few minutes.',
+      'Taste and adjust salt or spice. Serve with rice, dosa, or flatbread.'
+    ],
+    history: 'Spicy potato curry is a great example of the Columbian Exchange. Neither potatoes nor chillies are indigenous to India, but these items were brought to the country by Portuguese traders in the 16 th century. Subsequently, they were successfully adopted within both Indian farming and food culture. Furthermore, the inclusion of yoghurt and coconut demonstrates the typical ‘South Indian coastal’ diet which has long included these foods.',
+    context: 'As well as being popular in South Indian homes, this curry is often made in a hurried fashion and eaten during the week as an easy, homely meal. The yoghurt provides a sharp contrast to the hot and mildly woody flavours in the dish. There is considerable variation in the recipes families use to make this curry. Some include extra vegetables such as peas or carrots and there is also much diversity in the degree of spiciness. The curry complements rice, dosa and chapati extremely well.'
+  },
+  'peru-ceviche': {
+    country: 'peru',
+    countryName: 'Peru',
+    name: 'Ceviche',
+    image: 'https://images.squarespace-cdn.com/content/v1/5ddc6ec8c854f171c50a90b9/1705776818021-MZEAGJ1YQB5T3Q0F2W88/ceviche-Peru-national-dish.jpeg',
+    description: 'Fresh fish dressed with citrus, chilli and aromatics. Coastal versions are especially associated with Peru’s Pacific fishing traditions.',
+    ingredients: [
+      '500g fresh white fish (sea bass or sole), 1 red onion (thinly sliced), 2 limes (juiced), 1-2 ají limo or other chilli (finely chopped), salt, black pepper, coriander leaves, boiled sweet potato, corn kernels'
+    ],
+    method: [
+      'Cut fish into bite-sized cubes. Season with salt and pepper.',
+      'In a bowl, combine lime juice, chilli and a little red onion. Add fish and mix gently.',
+      'Let marinate for 5-10 minutes. The fish should turn opaque but remain tender.',
+      'Serve immediately with sliced red onion, coriander, sweet potato and corn.'
+    ],
+    history: 'Pre-Spanish, Andean people such as the Moche marinated fish in local natural fruit drinks including tumbo and chicha. The Spanish brought in limes and lemons and this gave rise to todays version of ceviche. It is highly representative of Peruvian culture and was awarded Intangible Cultural Heritage status by UNESCO in 2023.',
+    context: 'Ceviche is Perus national dish and is so important that they hold a National Ceviche Day on June 28 th. As with many foods, the fish used must be very fresh. It is typically served at lunchtime. The marinade left over after the fish has been cooked (called leche de tigre, meaning tigers milk) is also a prized food item and is thought to alleviate hangover symptoms.'
+  },
+  'peru-lomo-saltado': {
+    country: 'peru',
+    countryName: 'Peru',
+    name: 'Lomo Saltado',
+    image: 'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=900&q=80',
+    description: 'A stir-fry that reflects Chinese-Peruvian culinary exchange, usually served with rice and fries.',
+    ingredients: [
+      '500g beef sirloin (cut into strips), 1 red onion (sliced), 2 tomatoes (cut into wedges), 1 ají amarillo (sliced), 2 tbsp soy sauce, 1 tbsp red wine vinegar, 2 cloves garlic (minced), salt, pepper, coriander leaves, vegetable oil, french fries, cooked rice'
+    ],
+    method: [
+      'Season beef with salt and pepper. Heat oil in a wok over high heat.',
+      'Sear beef quickly until browned. Remove and set aside.',
+      'In the same wok, sauté onion, garlic, tomato and ají amarillo. Add soy sauce and vinegar.',
+      'Return beef to the wok and toss. Add coriander leaves.',
+      'Serve with french fries mixed in or on the side, and rice.'
+    ],
+    history: 'Lomo saltado is a typical chifa (Peruvian-Chinese) food. After many Chinese (mainly from the Canton region) migrated to Peru in the late 1800s and early 1900s to work on railways and plantations they introduced their woks and stir frying methods. This was then combined with Peruvian produce including ají amarillo chillies and beef to form lomo saltado.',
+    context: 'It is representative of Peru’s multi-cultural food. Alongside the Andean, Chinese and Spanish elements, the fact that it contains both rice and french fries is distinctly Peruvian. It is amongst the most popular foods and is indicative of the strong historical relationship between Peru and China..'
+  },
+  'peru-causa': {
+    country: 'peru',
+    countryName: 'Peru',
+    name: 'Causa',
+    image: 'https://images.unsplash.com/photo-1625944525533-473f1a3d54e7?auto=format&fit=crop&w=900&q=80',
+    description: 'A chilled potato dish that highlights Peru’s extraordinary diversity of native potatoes.',
+    ingredients: [
+      '1 kg yellow potatoes (boiled and mashed), 3 tbsp ají amarillo paste, 2 tbsp lime juice, 3 tbsp vegetable oil, salt, pepper, filling of choice (tuna, chicken, avocado), hard-boiled eggs, olives'
+    ],
+    method: [
+      'Mix mashed potatoes with ají amarillo paste, lime juice, oil, salt and pepper until smooth.',
+      'Layer half the potato mixture in a mold or dish. Add filling of choice.',
+      'Top with remaining potato mixture. Chill for at least 1 hour.',
+      'Garnish with hard-boiled eggs, olives and a little ají amarillo. Slice and serve cold.'
+    ],
+    history: 'Causa comes from the Andes and was originally prepared using indigenous Peruvian potatoes. It is probably derived from the Quechua word ‘kausay’, which means life or nourishment. Potatoes were fundamental to the Inca empire. Today, lime and ají amarillo are also added to produce the contemporary recipe.',
+    context: 'Causa can frequently be found as a starter. Especially around the national holidays known as Fiestas Patrias. It is often formed into various shapes or even made to resemble a ‘cake’. Causa emphasises the wide range of native Peruvian potatoes there are; in terms of colour, texture and taste, there are thousands of different varieties.'
+  },
+  'thai-pad-thai': {
+    country: 'thai',
+    countryName: 'Thailand',
+    name: 'Pad Thai',
+    image: 'https://131554248.cdn6.editmysite.com/uploads/1/3/1/5/131554248/ARP4GQFTPI4QE45CEKWV3X4V.png',
+    description: 'A well-known stir-fried noodle dish, associated with modern Thai national food culture and earlier noodle traditions.',
+    ingredients: [
+      '200g rice noodles (soaked), 2 tbsp tamarind paste, 2 tbsp fish sauce, 1 tbsp palm sugar, 2 eggs, 100g tofu or prawns, 2 cloves garlic (minced), 1/2 cup bean sprouts, 2 spring onions, crushed peanuts, lime wedges, oil'
+    ],
+    method: [
+      'Mix tamarind paste, fish sauce and palm sugar to make the sauce.',
+      'Heat oil in a wok, sauté garlic. Add tofu or prawns and cook.',
+      'Push ingredients aside, crack eggs into the wok and scramble.',
+      'Add drained noodles and sauce. Stir-fry until noodles are tender.',
+      'Add bean sprouts and spring onions. Toss. Serve with peanuts and lime.'
+    ],
+    history: 'Although it has origins in noodles which date back many years, Prime Minister Plaek Phibunsongkhram encouraged the eating of Pad Thai in both the 1930s and 1940s. His aims were to instil a sense of national identity, to cut down on people eating rice and to promote the production of noodles. This dish fuses Chinese stir frying methods with Thai taste elements.',
+    context: 'Today, Pad Thai is recognised as typical Thai street food and is enjoyed globally. Whilst there are many differing recipes according to region and individual, sweetness, acidity, saltiness and heat are all important. It is often eaten with a sprinkle of crushed peanuts and a squeeze of lime to adjust the flavors.'
+  },
+  'thai-green-curry': {
+    country: 'thai',
+    countryName: 'Thailand',
+    name: 'Green Curry',
+    image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQr78wZMtlMyEUH4PqUAgr1OXB2Wb7P2cEadETOg-htPg&s=10',
+    description: 'A fragrant curry whose colour comes from fresh green chillies and herbs. Coconut milk gives it a rich texture.',
+    ingredients: [
+      '2 tbsp green curry paste, 400ml coconut milk, 300g chicken or tofu, 1 eggplant (cubed), 1/2 cup bamboo shoots, 1 tbsp fish sauce, 1 tsp palm sugar, Thai basil leaves, green chillies, oil'
+    ],
+    method: [
+      'Heat a little coconut cream in a pan. Add green curry paste and fry until fragrant.',
+      'Add chicken or tofu and cook until browned.',
+      'Pour in remaining coconut milk. Add eggplant and bamboo shoots. Simmer until vegetables are tender.',
+      'Season with fish sauce and palm sugar. Stir in Thai basil and green chillies.',
+      'Serve hot with jasmine rice.'
+    ],
+    history: 'Green curry is a popular Thai dish. Indian traders introduced ground spices and chillies to Thailand and the Thai’s have since modified this to incorporate local fresh ingredients. They now use green rather than dried red chillies.',
+    context: 'Thai cuisine is renowned for its complex taste profiles. Usually, green curry is the hottest of the coconut milk based curries. Fresh Thai basil imparts an aniseed scent. This is widely available in Thai restaurants and is frequently accompanied by a bowl of jasmine rice to counteract the heat.'
+  },
+  'thai-som-tam': {
+    country: 'thai',
+    countryName: 'Thailand',
+    name: 'Som Tam',
+    image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Som_tam_thai.JPG?width=1000',
+    description: 'A bright green papaya salad, especially associated with northeastern Isan cuisine.',
+    ingredients: [
+      '1 small green papaya (shredded), 2 cloves garlic, 2 bird’s eye chillies, 1 tbsp dried shrimp, 2 tbsp fish sauce, 1 tbsp lime juice, 1 tbsp palm sugar, 1 tomato (cut into wedges), 1/2 cup long beans (cut), crushed peanuts'
+    ],
+    method: [
+      'Pound garlic and chillies in a mortar and pestle. Add dried shrimp and pound lightly.',
+      'Add palm sugar, fish sauce and lime juice. Mix well.',
+      'Add papaya, tomato and long beans. Pound and toss gently to combine.',
+      'Taste and adjust seasoning. Serve with crushed peanuts.'
+    ],
+    history: 'Som tam (also called tam mak hoong in Laos) was introduced to Thailand by people from the Isan region (Thailands’ northeast) who have strong links both culturally and linguistically with Laos. It has now become one of Thailands’ most well known dishes.',
+    context: 'The salad is very flavoursome and has a tingling taste which combines sweet, sour, spicy and salty. It is often eaten with sticky rice and grilled chicken (gai yang). Traditionally a clay bowl and wooden are used to prepare the salad. This allows the food to be softly smashed so that it can release its moisture.'
+  },
+  'georgia-khachapuri': {
+    country: 'georgia',
+    countryName: 'Georgia',
+    name: 'Khachapuri',
+    image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Tbilisi,_Khachapuri_and_khinkali,_Georgian_traditional_food,_Georgia.jpg?width=1000',
+    description: 'Cheese-filled bread with many regional forms; the Adjarian version is shaped like a boat and topped with egg and butter.',
+    ingredients: [
+      'For dough: 3 cups flour, 1 cup warm milk, 1 tsp yeast, 1 tsp sugar, 1 tsp salt, 2 tbsp butter',
+      'For filling: 2 cups shredded mozzarella or sulguni cheese, 1 egg (for Adjarian), butter'
+    ],
+    method: [
+      'Mix dough ingredients and knead until smooth. Let rise for 1 hour.',
+      'Divide dough and roll into circles or boat shapes.',
+      'For Adjarian, fold edges to create a boat and fill with cheese. Bake at 220°C until golden.',
+      'Crack an egg into the center of the hot khachapuri and add a pat of butter. Stir before eating.'
+    ],
+    history: 'Khachapuri is a traditional georgian food which has evolved into various forms. Adjarian khachapuri has a boat-like appearance and is covered in egg and butter. This is associated with both Adjarians’ seafaring background and their production of dairy products. In 2019, Georgia successfully fought to retain khachapuri as its national food and stopped Russia registering a trademark for it.',
+    context: 'It is regarded as Georgia’s national food and is commonly eaten as either a first course or on the streets. Adjarian khachapuri is especially well known for both its boat-like form and inclusion of an egg yolk. Typically, people rip off some of the bread and employ this to mix the egg and butter through the cheese and then eat it.'
+  },
+  'georgia-khinkali': {
+    country: 'georgia',
+    countryName: 'Georgia',
+    name: 'Khinkali',
+    image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Khinkali.jpg?width=1000',
+    description: 'Large pleated dumplings traditionally associated with Georgia’s mountain regions.',
+    ingredients: [
+      'For dough: 3 cups flour, 1 cup water, 1 tsp salt',
+      'For filling: 500g minced meat (beef and pork mix), 1 onion (finely chopped), 1 tsp cumin, 1 tsp coriander, salt, pepper, water'
+    ],
+    method: [
+      'Make dough by mixing flour, water and salt. Knead until smooth. Rest for 30 minutes.',
+      'Mix filling ingredients with a little water to make it juicy.',
+      'Roll dough into small circles. Place filling in the center and pleat the edges to seal.',
+      'Boil dumplings in salted water for 10-12 minutes. Serve hot with black pepper.'
+    ],
+    history: 'Khinkali comes from the mountainous areas of Georgia including Pshavi and Khevsureti. As a dish it was ideal for nomads and shepherds as it was both nutritious and hot. The folds of the dumpling are also thought to resemble the mountains.',
+    context: 'People eat khinkali by gripping the topknot, then making a hole in it so that they can sip up the soup. Often the topknot is then not eaten. Khinkali is an emblem of Georgian friendliness and will always be served at a ‘supra’, which is a Georgian feast. People often take great pride in how many folds they can create.'
+  },
+  'georgia-pkhali': {
+    country: 'georgia',
+    countryName: 'Georgia',
+    name: 'Walnut & Herb Pâté (Pkhali)',
+    image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTgi6JR_q_x-OlunjhHCFG8sphxioX0wk9Y7IVpPQ-LjQ&s=10',
+    description: 'Walnuts, herbs and vegetables appear in many Georgian preparations, including vegetable pâtés and sauces.',
+    ingredients: [
+      '1 cup walnuts, 2 cups spinach or beet greens (cooked), 1 clove garlic, 1/2 tsp coriander seeds, 1/2 tsp fenugreek, 2 tbsp red wine vinegar, salt, pomegranate seeds for garnish'
+    ],
+    method: [
+      'Grind walnuts, garlic, coriander and fenugreek in a food processor.',
+      'Add cooked greens and vinegar. Pulse until a paste forms. Season with salt.',
+      'Shape into small balls or spread on a plate. Garnish with pomegranate seeds.',
+      'Serve with bread or as part of a spread.'
+    ],
+    history: 'Pkhali is a typical Georgian cold meatless dish, which combines different vegetables and walnuts. It has long history and is representative of the walnut rich Caucasus area. Historically, it has been served during periods of fasting.',
+    context: 'It is an example of how widely nuts are used in Georgian cooking – frequently in both spreads and mousses. Alongside various vegetables such as spinach and beetroot (which provide a range of colours), pkhali can also be produced using other vegetables. It is commonly served at supras, generally with other cold meats.'
+  },
+  'persia-ghormeh-sabzi': {
+    country: 'persia',
+    countryName: 'Iran',
+    name: 'Ghormeh Sabzi',
+    image: 'https://www.littlespicejar.com/wp-content/uploads/2023/02/Ghormeh-Sabzi-4.jpg',
+    description: 'A celebrated herb stew made with greens, beans and dried lime, often served with rice.',
+    ingredients: [
+      '1 cup chopped parsley, 1 cup chopped coriander, 1/2 cup chopped chives, 1/4 cup dried fenugreek, 500g lamb or beef (cubed), 1 onion (chopped), 1 can kidney beans, 3 dried limes (pierced), 1 tsp turmeric, salt, pepper, oil'
+    ],
+    method: [
+      'Sauté onion until golden. Add meat and turmeric; brown on all sides.',
+      'In a separate pan, sauté herbs until fragrant and darkened. Add to the meat.',
+      'Add water, kidney beans and dried limes. Simmer for 1.5 to 2 hours until meat is tender.',
+      'Season with salt and pepper. Serve with steamed rice.'
+    ],
+    history: 'Often regarded as Iran\'s national dish, this is an ancient Iranian recipe. As it is springtime in this region, many herbs are used- a feature of the local climate. Dried lime (known as limoo amani) was also brought into Iran through trade from the Indian sub-continent and soon became typical of Persian recipes as a source of acidity.',
+    context: 'This recipe produces a rich, savoury taste due to the herbs and dried limes. It is commonly eaten in Persian culture and is often enjoyed at parties and in family settings. The herbs need to be cooked until they are a deep, almost black, green to attain the right taste.'
+  },
+  'persia-chelo-tahdig': {
+    country: 'persia',
+    countryName: 'Iran',
+    name: 'Chelo & Tahdig',
+    image: 'https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=900&q=80',
+    description: 'Steamed rice with a prized crisp layer at the bottom of the pot. Tahdig can form from rice, bread or potato.',
+    ingredients: [
+      '3 cups basmati rice, water, salt, 4 tbsp butter or oil, 1 potato (sliced) or flatbread for tahdig'
+    ],
+    method: [
+      'Rinse rice until water runs clear. Soak for 30 minutes.',
+      'Boil rice in salted water until al dente. Drain.',
+      'In a pot, heat oil or butter. Layer potato slices or bread at the bottom.',
+      'Add rice in a mound. Poke holes with a spoon. Cover and cook on low heat for 45-60 minutes.',
+      'The bottom layer will become crispy tahdig. Serve rice with tahdig pieces on top.'
+    ],
+    history: 'Chelo is simply steamed rice. Tahdig is a crunchy layer which develops underneath the rice in the pan. People have been cooking rice in this way since the Safavid period (1501-1736) when Persian food was greatly developed within the royal court. Tahdig is taken directly from the word for ‘bottom of the pan’.',
+    context: 'Tahdig is much sought after and there are often disputes about who gets to eat it. Tahdig can be cooked using rice, potato and even bread. Chelo is usually eaten with a variety of stews and kebabs. Being able to cook good tahdig is a recognised culinary skill and achieving the ideal version is something that chefs are especially proud of.'
+  },
+  'persia-kebab': {
+    country: 'persia',
+    countryName: 'Iran',
+    name: 'Kebab',
+    image: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=900&q=80',
+    description: 'Grilled meat dishes are served with rice, herbs, grilled tomato or flatbread in many settings.',
+    ingredients: [
+      '500g lamb or beef (minced or cubed), 1 onion (grated), 1 tsp turmeric, 1 tsp sumac, salt, pepper, skewers, grilled tomatoes, flatbread'
+    ],
+    method: [
+      'Mix meat with grated onion, turmeric, salt and pepper. Knead well. Rest for 1 hour.',
+      'Shape meat onto skewers. Grill over charcoal or a hot grill until cooked through.',
+      'Serve with grilled tomatoes, rice and flatbread. Sprinkle with sumac.'
+    ],
+    history: 'There is a long tradition of barbecuing in Persian culture. The word kebab is thought to have originated in Iran and was then adopted throughout the Ottoman Empire. Nomadic cooking on a camp fire was transformed into an elegant and sophisticated form of food preparation. Various types of meat and methods of marinating were also innovated through the ages.',
+    context: 'Common kebabs include Koobideh – which is formed from ground meat - and Jujeh – which is chicken based. Often kebabs are eaten with chelo (a type of rice) and charred tomatoes. Traditionally, meats are cooked on a barbecue over charcoal to produce a special smokey taste. Kebab is an integral part of Persian hospitality.'
+  }
+};
+
+function showDish(dishId) {
+  const dish = dishData[dishId];
+  if (!dish) return;
+  const section = document.getElementById('dish');
+  section.dataset.country = dish.country;
+  section.innerHTML = `
+    <div class="wrap">
+      <button class="back" onclick="showPage('${dish.country}')">← Back to ${dish.countryName}</button>
+      <div class="country-hero">
+        <div class="copy">
+          <div class="eyebrow">${dish.countryName} · Dish</div>
+          <h1>${dish.name}</h1>
+          <p class="lead">${dish.description}</p>
+        </div>
+        <div class="photo"><img src="${dish.image}" alt="${dish.name}"></div>
+      </div>
+      <div class="recipe">
+        <div class="recipe-top">
+          <div>
+            <div class="eyebrow">Recipe</div>
+            <h2>Ingredients</h2>
+            <ul>${dish.ingredients.map(i => `<li>${i}</li>`).join('')}</ul>
+          </div>
+          <div>
+            <h3>Method</h3>
+            <ol>${dish.method.map(m => `<li>${m}</li>`).join('')}</ol>
+          </div>
+        </div>
+        <div class="story">
+          <aside><div class="eyebrow">History</div><p>${dish.history}</p></aside>
+          <div><h2>Cultural context</h2><p>${dish.context}</p></div>
+        </div>
+      </div>
+    </div>
+  `;
+  showPage('dish');
+}
+</script>
+</body></html>
+
+
+
